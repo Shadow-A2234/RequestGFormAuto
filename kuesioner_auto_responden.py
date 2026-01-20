@@ -34,12 +34,10 @@ data_users = [
     {"nim": "24302040", "nama": "MUHAMMAD BASIRUN ARAFI", "jk": "Laki Laki"},
 ]
 
-GREEN, RED, CYAN, ENDC, BOLD = '\033[92m', '\033[91m', '\033[96m', '\033[0m', '\033[1m'
-
 def inject_data(user):
     payload = {
-        "entry.1316670457": user['nama'],    
-        "entry.868753216": user['nim'],      
+        "entry.1316670457": user['nama'],
+        "entry.868753216": user['nim'],
         "entry.1627995475": user['jk'],
         "entry.724417313": str(random.randint(4, 5)),
         "entry.2142161732": str(random.randint(1, 2)),
@@ -51,25 +49,18 @@ def inject_data(user):
         "entry.445845879": str(random.randint(1, 2)),
         "entry.1455040762": str(random.randint(4, 5)),
         "entry.489962767": str(random.randint(1, 2)),
+        "draftResponse": '[]',
+        "pageHistory": "0,1"
     }
-    
     try:
         response = requests.post(URL, data=payload)
         if response.status_code == 200:
-            print(f"{GREEN}[SUCCESS]{ENDC} Data Injected: {user['nama']}")
+            print(f"SUKSES: {user['nama']}")
         else:
-            print(f"{RED}[FAILED]{ENDC} Status: {response.status_code}")
+            print(f"GAGAL {response.status_code}: {user['nama']}")
     except:
-        print(f"{RED}[ERROR]{ENDC} Connection lost.")
-
-print(BOLD + RED + "UXD FLIP AUTOMATION SYSTEM v5.0" + ENDC)
-print(CYAN + "Injecting 25 identities into Google Form database..." + ENDC)
-time.sleep(1)
+        print("Koneksi Error")
 
 for u in data_users:
-    sys.stdout.write(f"{CYAN}[*] Sending payload for: {u['nama']}\r")
-    sys.stdout.flush()
-    time.sleep(random.uniform(0.5, 1.0))
     inject_data(u)
-
-print(GREEN + BOLD + "\n[DONE] SEMUA DATA BERHASIL DIKIRIM KE GOOGLE FORM." + ENDC)
+    time.sleep(1)
